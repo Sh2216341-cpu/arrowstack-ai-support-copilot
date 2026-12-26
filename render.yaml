@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: arrowstack-support-copilot
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: pip install --upgrade pip && pip install -r requirements-render.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: APP_ENV
+        value: production
+      - key: USE_LIGHTWEIGHT_EMBEDDINGS
+        value: "true"
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DEMO_AGENT_EMAIL
+        value: agent@arrowstack.demo
+      - key: DEMO_AGENT_PASSWORD
+        generateValue: true
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: RAG_TOP_K
+        value: "4"
+      - key: RAG_MIN_SIMILARITY
+        value: "0.15"

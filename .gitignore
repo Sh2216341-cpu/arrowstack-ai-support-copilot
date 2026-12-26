@@ -1,0 +1,32 @@
+# Environment & secrets
+.env
+*.env.local
+*.key
+*.pem
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+
+# Local databases & runtime data
+data/support_copilot.db
+data/support_copilot.db-*
+data/chroma_db/
+data/uploads/*
+!data/uploads/.gitkeep
+
+# Evaluation generated outputs (keep dataset & script)
+evaluation/latest_report.json
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

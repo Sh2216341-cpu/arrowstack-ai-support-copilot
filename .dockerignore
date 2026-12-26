@@ -1,0 +1,13 @@
+.env
+*.env.local
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/support_copilot.db
+data/support_copilot.db-*
+data/chroma_db/
+data/uploads/*
+!data/uploads/.gitkeep
+.git/
