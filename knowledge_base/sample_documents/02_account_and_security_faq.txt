@@ -1,0 +1,31 @@
+ARROWSTACK CLOUD - ACCOUNT ACCESS & SECURITY FAQ
+Document ID: KB-ACCT-002 | Effective Date: January 1, 2026 | Status: Approved
+
+1. PASSWORD RESET
+- Go to the ArrowStack Cloud login page and click "Forgot Password".
+- Enter your registered email address to receive a one-time reset link valid for 30 minutes.
+- If the email does not arrive within 5 minutes, check your Spam/Junk folder and ensure emails from no-reply@arrowstack.demo are not blocked.
+- Support agents must NEVER ask customers to share their password, MFA codes, or full credit card numbers.
+
+2. TWO-FACTOR AUTHENTICATION (2FA / MFA)
+- ArrowStack Cloud supports TOTP authenticator apps (Google Authenticator, Authy, 1Password) and hardware security keys (WebAuthn/FIDO2).
+- SMS-based 2FA is deprecated and not recommended for new workspaces.
+- Locked out of 2FA? Use one of the 10 single-use recovery codes generated during MFA setup.
+- If recovery codes are lost, the customer must complete Identity Verification via the Security Escalation Team before MFA can be reset. Turnaround time is up to 24 business hours. Do not bypass 2FA manually.
+
+3. ACCOUNT LOCKOUT
+- Accounts are temporarily locked for 15 minutes after 5 consecutive failed login attempts.
+- Wait 15 minutes before trying again or initiate a password reset to unlock immediately.
+
+4. SINGLE SIGN-ON (SSO)
+- SAML 2.0 SSO (Okta, Azure AD, Google Workspace) is available on Business and Enterprise plans only.
+- Starter and Pro plans do not include SAML SSO.
+
+5. ACCOUNT DELETION & DATA EXPORT
+- Workspace owners can request data export (JSON/CSV) from Settings -> Data & Privacy -> Export Workspace Data.
+- Account deletion requests trigger a 14-day cooling-off period during which the owner may cancel deletion. After 14 days, all workspace data is permanently deleted and cannot be recovered.
+- To prevent unauthorized deletion, only the verified Workspace Owner email can submit a deletion request.
+
+6. ROLE-BASED ACCESS CONTROL (RBAC)
+- Supported roles: Owner, Admin, Editor, Viewer.
+- To invite or remove team members, go to Settings -> Team Members (requires Owner or Admin role).

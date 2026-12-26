@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arrow Stack — AI Customer Support Copilot</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- LOGIN / DEMO ACCESS VIEW -->
+  <div id="loginView" class="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-logo">A</div>
+        <div>
+          <div style="font-size:18px;font-weight:800;letter-spacing:-0.02em;">AI Support Copilot</div>
+          <div class="muted">Arrow Stack · Generative AI Internship Project 2</div>
+        </div>
+      </div>
+      <p class="muted mb-4">
+        Knowledge-grounded customer support workspace powered by Google Gemini, Sentence Transformers RAG, and mandatory human-in-the-loop review.
+      </p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Agent Email</label>
+          <input id="loginEmail" class="input" type="email" placeholder="agent@arrowstack.demo" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" class="input" type="password" placeholder="Enter password" required />
+        </div>
+        <div id="loginError" class="banner banner-danger hidden" style="margin-bottom:12px;"></div>
+        <button id="loginSubmitBtn" type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
+      </form>
+      <button id="demoLoginBtn" class="btn btn-secondary mt-2" style="width:100%;">
+        ✨ Enter Demo Workspace (One-Click)
+      </button>
+      <div class="demo-creds">
+        <strong>Safety & Privacy Notice:</strong> Synthetic demo tickets only. No customer emails are sent automatically — every AI draft requires explicit human approval.
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP SHELL -->
+  <div id="appShell" class="app-shell hidden">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">A</div>
+        <div>
+          <div class="brand-name">Support Copilot</div>
+          <div class="brand-sub">Arrow Stack · GenAI</div>
+        </div>
+      </div>
+
+      <nav class="nav-scroll">
+        <div class="nav-section-label">Overview</div>
+        <button class="nav-item active" data-page="dashboard">
+          <span class="nav-icon">📊</span> Dashboard
+        </button>
+
+        <div class="nav-section-label">Support Operations</div>
+        <button class="nav-item" data-page="create-ticket">
+          <span class="nav-icon">➕</span> Create Ticket
+        </button>
+        <button class="nav-item" data-page="tickets">
+          <span class="nav-icon">🎫</span> All Tickets
+        </button>
+        <button class="nav-item" data-page="ticket-detail">
+          <span class="nav-icon">🔍</span> Ticket Details
+        </button>
+        <button class="nav-item" data-page="generator">
+          <span class="nav-icon">✨</span> AI Response Generator
+        </button>
+
+        <div class="nav-section-label">Knowledge & Governance</div>
+        <button class="nav-item" data-page="kb">
+          <span class="nav-icon">📚</span> Knowledge Base
+        </button>
+        <button class="nav-item" data-page="review">
+          <span class="nav-icon">🛡️</span> Human Review Center
+          <span id="reviewBadge" class="nav-badge hidden">0</span>
+        </button>
+        <button class="nav-item" data-page="evaluation">
+          <span class="nav-icon">🧪</span> Evaluation Center
+        </button>
+        <button class="nav-item" data-page="history">
+          <span class="nav-icon">🕒</span> Response History
+        </button>
+
+        <div class="nav-section-label">System</div>
+        <button class="nav-item" data-page="settings">
+          <span class="nav-icon">⚙️</span> Settings
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="agent-card">
+          <div class="agent-avatar" id="agentAvatar">SC</div>
+          <div style="min-width:0;flex:1;">
+            <div class="agent-name" id="agentName">Sarah Chen</div>
+            <div class="agent-role" id="agentRole">Senior Support Agent</div>
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <button id="themeToggleBtn" class="btn btn-secondary btn-sm" style="flex:1;background:rgba(255,255,255,0.08);color:#e2e8f0;border-color:rgba(255,255,255,0.12);">🌙 Dark</button>
+          <button id="logoutBtn" class="btn btn-secondary btn-sm" style="flex:1;background:rgba(239,68,68,0.15);color:#fca5a5;border-color:rgba(239,68,68,0.3);">Sign Out</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" class="menu-btn">☰</button>
+          <h1 id="pageTitle" class="page-title">Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <div id="geminiStatusPill" class="status-pill" title="Gemini API status">
+            <span class="status-dot" id="geminiStatusDot"></span>
+            <span id="geminiStatusText">Checking AI...</span>
+          </div>
+          <button id="topbarCreateBtn" class="btn btn-primary btn-sm">+ New Ticket</button>
+        </div>
+      </header>
+
+      <main id="pageContent" class="content-container">
+        <div class="empty-state"><span class="spinner spinner-dark"></span> Loading workspace...</div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/charts.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

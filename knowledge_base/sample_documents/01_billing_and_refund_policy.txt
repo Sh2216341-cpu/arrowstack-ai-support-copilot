@@ -1,0 +1,30 @@
+ARROWSTACK CLOUD - APPROVED BILLING & REFUND POLICY
+Document ID: KB-BILL-001 | Effective Date: January 1, 2026 | Status: Approved
+
+1. SUBSCRIPTION BILLING CYCLES
+- Monthly plans are billed automatically on the same calendar day each month.
+- Annual plans are billed once per year and include a 20% discount compared to monthly billing.
+- Accepted payment methods: Visa, Mastercard, American Express, and ACH bank transfer (Enterprise plans only).
+- PayPal and cryptocurrency payments are NOT supported at this time.
+
+2. FAILED PAYMENTS & GRACE PERIOD
+- If a scheduled renewal payment fails, ArrowStack Cloud retries the payment up to 3 times over 7 calendar days.
+- During this 7-day grace period, your account remains active with full access.
+- After 3 failed attempts, the workspace enters "Read-Only" mode until the payment method is updated under Billing -> Payment Methods.
+- We do not delete customer data immediately upon payment failure; data is retained for 60 days.
+
+3. REFUND POLICY
+- Monthly Subscriptions: Eligible for a full refund within 14 calendar days of the initial purchase only. Renewal charges for monthly plans are non-refundable unless caused by a verified duplicate billing error.
+- Annual Subscriptions: Eligible for a full refund within 30 calendar days of initial purchase or annual renewal. After 30 days, annual plans are non-refundable, though customers may downgrade at the next renewal cycle.
+- Duplicate Charges: Verified duplicate charges are refunded in full within 5 to 7 business days to the original payment method.
+- Add-on Usage Credits: Purchased AI/API overage credits are non-refundable once consumed. Unused credits expire 12 months from purchase date.
+
+4. INVOICES & TAX EXEMPTION
+- All invoices are available for PDF download at Dashboard -> Settings -> Billing -> Invoice History.
+- Customers needing a VAT/GST or tax-exempt invoice must upload a valid tax exemption certificate via Billing -> Tax Details before the next billing cycle.
+- Retroactive invoice edits for closed fiscal quarters require approval from the Finance Escalation Team (do not promise automatic retroactive tax refunds).
+
+5. CANCELLATION & PLAN CHANGES
+- Customers may cancel anytime from Settings -> Billing -> Manage Subscription. Cancellation takes effect at the end of the current paid period.
+- Upgrades take effect immediately and are prorated for the remainder of the billing cycle.
+- Downgrades take effect at the start of the next billing period.

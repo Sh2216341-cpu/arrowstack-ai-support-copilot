@@ -1,0 +1,37 @@
+ARROWSTACK CLOUD - TECHNICAL TROUBLESHOOTING GUIDE
+Document ID: KB-TECH-003 | Effective Date: January 1, 2026 | Status: Approved
+
+1. SLOW DASHBOARD OR LOADING TIMEOUTS
+- Step 1: Clear browser cache and cookies, or test in an incognito/private browser window.
+- Step 2: Confirm the browser is up to date (supported: latest Chrome, Edge, Firefox, and Safari).
+- Step 3: Check status.arrowstack.demo for active regional service incidents.
+- Step 4: Disable aggressive ad-blockers or VPN split-tunneling that may block WebSocket connections.
+- Step 5: If the issue persists across browsers, ask the customer for the browser version, approximate timestamp (with timezone), and screenshot/HAR error code. Do not promise a fix time without engineering review.
+
+2. FILE UPLOAD FAILURES
+- Supported document upload formats: PDF, TXT, CSV, and DOCX.
+- Maximum single file size: 10 MB on Starter/Pro, 50 MB on Business/Enterprise.
+- Password-protected or scanned image-only PDFs without embedded text may fail text extraction.
+- Special characters in filenames are automatically sanitized. Recommend simple alphanumeric filenames if uploads fail.
+
+3. WEBHOOK DELIVERY ERRORS (HTTP 4xx / 5xx)
+- ArrowStack Cloud expects an HTTP 2xx response from your webhook endpoint within 5 seconds.
+- Failed deliveries are retried automatically using exponential backoff up to 5 times over 2 hours.
+- Verify your endpoint uses valid HTTPS/TLS 1.2+ and allowlists ArrowStack webhook IP ranges listed in Developer Docs -> Webhooks.
+- Check the X-ArrowStack-Signature header (HMAC-SHA256) if your server rejects requests with HTTP 401/403.
+
+4. API RATE LIMITS (HTTP 429 TOO MANY REQUESTS)
+- Starter Plan: 60 requests per minute (RPM)
+- Pro Plan: 300 RPM
+- Business Plan: 1,200 RPM
+- Enterprise Plan: Custom rate limits (minimum 5,000 RPM)
+- Always honor the Retry-After header and implement exponential backoff with jitter.
+
+5. EMAIL NOTIFICATION ISSUES
+- Verify notification preferences under Settings -> Notifications.
+- Confirm corporate firewalls allowlist @arrowstack.demo sender domains.
+- Note: Free email providers may delay transactional emails during peak traffic.
+
+6. MOBILE APP CRASHES OR SYNC DELAYS
+- Force-close and reopen the app, ensure you are running the latest version (v3.4+), and toggle Wi-Fi/mobile data.
+- Re-authenticate if your session token expired after 30 days of inactivity.

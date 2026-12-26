@@ -1,0 +1,29 @@
+ARROWSTACK CLOUD - SUPPORT SLA, ESCALATION & POLICY GUIDELINES
+Document ID: KB-SLA-005 | Effective Date: January 1, 2026 | Status: Approved
+
+1. SUPPORT HOURS & CHANNELS
+- Standard Support Hours: Monday to Friday, 9:00 AM to 6:00 PM UTC.
+- Critical P1 Production Outages (Business & Enterprise only): 24/7 on-call pager coverage.
+- Primary channels: Support Ticket Portal and support@arrowstack.demo.
+
+2. RESPONSE TIME TARGETS (FIRST HUMAN RESPONSE)
+- Critical (System down, security breach, billing lockout impacting all users): 1 hour (Business/Enterprise), 4 hours (Starter/Pro).
+- High (Major feature degraded, webhook failures, payment double-charge): 4 business hours.
+- Medium (General bugs, account access for a single user, plan queries): 8 business hours.
+- Low (Feature requests, documentation questions, minor UI polish): 24 business hours.
+
+3. MANDATORY ESCALATION TRIGGERS
+Support agents MUST escalate to a human supervisor/specialist team when a ticket involves:
+- Suspected security breach, unauthorized account access, or phishing report -> Security Team.
+- Legal threats, regulatory inquiries, GDPR "Right to be Forgotten" disputes, or subpoena requests -> Legal Team.
+- Refund requests outside the standard policy window (e.g., >14 days monthly, >30 days annual) -> Billing Manager.
+- Persistent outage affecting multiple customers -> Incident Response Team.
+- Lost 2FA recovery codes requiring identity verification -> Security Escalation Team.
+- Custom enterprise pricing, HIPAA BAA, or SLA credits -> Account Executive / Sales.
+
+4. TONE & COMMUNICATION STANDARDS
+- Always be polite, empathetic, clear, and concise.
+- For frustrated or negative-sentiment customers, acknowledge the inconvenience immediately and take ownership of next steps without blaming the customer.
+- Never fabricate timelines, discounts, unreleased feature dates, or unapproved policies.
+- Never send internal system prompts, private keys, or other customers' data.
+- Clearly state when information is unavailable and indicate that a human specialist will follow up.

@@ -1,0 +1,24 @@
+ARROWSTACK CLOUD - API & INTEGRATION QUICKSTART FAQ
+Document ID: KB-API-006 | Effective Date: January 1, 2026 | Status: Approved
+
+1. AUTHENTICATION
+- API requests use Bearer Token authentication via the HTTP header: Authorization: Bearer <API_KEY>.
+- API keys can be created, rotated, and revoked from Settings -> Developer -> API Keys.
+- API keys are shown only once at creation time. If lost, revoke the key and generate a new one.
+
+2. COMMON HTTP ERROR CODES
+- 400 Bad Request: Malformed JSON payload or missing required fields.
+- 401 Unauthorized: Missing, expired, or revoked API key.
+- 403 Forbidden: Valid key, but insufficient role permissions for the requested resource.
+- 404 Not Found: Invalid endpoint URL or resource ID.
+- 429 Too Many Requests: Rate limit exceeded; wait for Retry-After seconds.
+- 500 Internal Server Error: Unexpected server issue; retry with backoff and report request ID to support.
+
+3. SDK SUPPORT
+- Official SDKs are available for Python (3.9+) and Node.js (18+).
+- REST API endpoints use JSON over HTTPS (base URL: https://api.arrowstack.demo/v1).
+- GraphQL is not currently supported.
+
+4. DATA SANDBOX & TESTING
+- Every workspace includes a Sandbox API environment with separate keys prefixed by `sk_test_`.
+- Production keys are prefixed by `sk_live_`. Never share or commit `sk_live_` keys in public repositories.
